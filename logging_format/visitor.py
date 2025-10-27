@@ -63,6 +63,7 @@ class LoggingVisitor(NodeVisitor):
         self.whitelist = whitelist
 
     def within_logging_statement(self):
+        """TODO: Implement this function"""
         return self.current_logging_call is not None
 
     def within_logging_argument(self):
