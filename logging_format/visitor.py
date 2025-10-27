@@ -220,10 +220,6 @@ class LoggingVisitor(NodeVisitor):
         Does a function call use format?
 
         """
-        try:
-            return node.func.attr == "format"
-        except AttributeError:
-            return False
 
     def should_check_whitelist(self, node):
         return all(
