@@ -50,7 +50,7 @@ RESERVED_ATTRS = {
     "processName", "relativeCreated", "stack_info", "thread", "threadName"}
 
 
-class LoggingVisitor(NodeVisitor):
+class LoggingVisitor():
 
     def __init__(self, whitelist=None):
         super(LoggingVisitor, self).__init__()
