@@ -103,19 +103,6 @@ class LoggingVisitor(NodeVisitor):
 
         self.check_exc_info(node)
 
-        for index, child in enumerate(iter_child_nodes(node)):
-            if index == 1:
-                self.current_logging_argument = child
-            if index >= 1:
-                self.check_exception_arg(child)
-            if index > 1 and isinstance(child, keyword) and child.arg == "extra":
-                self.current_extra_keyword = child
-
-            super(LoggingVisitor, self).visit(child)
-
-            self.current_logging_argument = None
-            self.current_extra_keyword = None
-
         self.current_logging_call = None
         self.current_logging_level = None
 
