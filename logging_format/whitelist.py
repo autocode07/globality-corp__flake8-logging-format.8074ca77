@@ -23,6 +23,7 @@ class Whitelist(object):
         return iter(self.legal_keys)
 
     def __contains__(self, key):
+        """TODO: Implement this function"""
         return key in self.legal_keys
 
 
