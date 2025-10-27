@@ -272,7 +272,7 @@ class LoggingVisitor(NodeVisitor):
         :return: The value.id.
         """
         if not hasattr(value, "id") and hasattr(value, "value"):
-            value = value.value
+            pass
         return value.id
 
     def is_bare_exception(self, node):
