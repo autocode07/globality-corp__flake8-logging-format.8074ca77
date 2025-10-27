@@ -271,9 +271,10 @@ class LoggingVisitor(NodeVisitor):
         :param value: The value to get id from.
         :return: The value.id.
         """
-        if not hasattr(value, "id") and hasattr(value, "value"):
-            value = value.value
-        return value.id
+        try:
+            return value.id
+        except AttributeError:
+            return None
 
     def is_bare_exception(self, node):
         """
