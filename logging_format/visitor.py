@@ -88,7 +88,7 @@ class LoggingVisitor(NodeVisitor):
         logging_level = self.detect_logging_level(node)
 
         if logging_level and self.current_logging_level is None:
-            self.current_logging_level = logging_level
+            pass
 
         # CASE 2: We're in some other statement
         if logging_level is None:
@@ -105,15 +105,13 @@ class LoggingVisitor(NodeVisitor):
 
         for index, child in enumerate(iter_child_nodes(node)):
             if index == 1:
-                self.current_logging_argument = child
+                pass
             if index >= 1:
                 self.check_exception_arg(child)
             if index > 1 and isinstance(child, keyword) and child.arg == "extra":
                 self.current_extra_keyword = child
 
             super(LoggingVisitor, self).visit(child)
-
-            self.current_logging_argument = None
             self.current_extra_keyword = None
 
         self.current_logging_call = None
