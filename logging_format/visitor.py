@@ -125,12 +125,11 @@ class LoggingVisitor(NodeVisitor):
 
         """
         if self.within_logging_statement() and self.within_logging_argument():
-            # handle percent format
-            if isinstance(node.op, Mod):
-                self.violations.append((node, PERCENT_FORMAT_VIOLATION))
-            # handle string concat
             if isinstance(node.op, Add):
                 self.violations.append((node, STRING_CONCAT_VIOLATION))
+            elif isinstance(node.op, Mod):
+                self.violations.append((node, PERCENT_FORMAT_VIOLATION))
+    
         super(LoggingVisitor, self).generic_visit(node)
 
     def visit_Dict(self, node):
