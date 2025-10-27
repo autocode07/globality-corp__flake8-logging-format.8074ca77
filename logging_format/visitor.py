@@ -133,29 +133,6 @@ class LoggingVisitor(NodeVisitor):
                 self.violations.append((node, STRING_CONCAT_VIOLATION))
         super(LoggingVisitor, self).generic_visit(node)
 
-    def visit_Dict(self, node):
-        """
-        Process dict arguments.
-
-        """
-        if self.should_check_whitelist(node):
-            for key in node.keys:
-                if key.s in self.whitelist or key.s.startswith("debug_"):
-                    continue
-                self.violations.append((self.current_logging_call, WHITELIST_VIOLATION.format(key.s)))
-
-        if self.should_check_extra_field_clash(node):
-            for key in node.keys:
-                # key can be None if the dict uses double star syntax
-                if key is not None and key.s in RESERVED_ATTRS:
-                    self.violations.append((self.current_logging_call, EXTRA_ATTR_CLASH_VIOLATION.format(key.s)))
-
-        if self.should_check_extra_exception(node):
-            for value in node.values:
-                self.check_exception_arg(value)
-
-        super(LoggingVisitor, self).generic_visit(node)
-
     def visit_JoinedStr(self, node):
         """
         Process f-string arguments.
@@ -251,19 +228,6 @@ class LoggingVisitor(NodeVisitor):
                 len(self.current_except_names) > 0,
             )
         )
-
-    def get_except_handler_name(self, node):
-        """
-        Helper to get the exception name from an ExceptHandler node in both py2 and py3.
-
-        """
-        name = node.name
-        if not name:
-            return None
-
-        if version_info < (3,):
-            return name.id
-        return name
 
     def get_id_attr(self, value):
         """Check if value has id attribute and return it.
