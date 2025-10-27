@@ -128,9 +128,6 @@ class LoggingVisitor(NodeVisitor):
             # handle percent format
             if isinstance(node.op, Mod):
                 self.violations.append((node, PERCENT_FORMAT_VIOLATION))
-            # handle string concat
-            if isinstance(node.op, Add):
-                self.violations.append((node, STRING_CONCAT_VIOLATION))
         super(LoggingVisitor, self).generic_visit(node)
 
     def visit_Dict(self, node):
